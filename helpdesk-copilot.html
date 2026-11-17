@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copiloto de Suporte | Yuri Kiev</title>
+
+    <!-- Tailwind CSS (mesmo setup do portfólio) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fontes do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><text x='32' y='43' font-size='30' font-weight='700' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif'>YK</text></svg>">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5rem;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Área reservada para imagens / diagramas ainda não prontos */
+        .placeholder-box {
+            background-image: repeating-linear-gradient(
+                135deg,
+                rgba(148, 163, 184, 0.06) 0,
+                rgba(148, 163, 184, 0.06) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            accent: '#38bdf8',
+                            card: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-gray-100 selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Barra de navegação -->
+    <nav class="sticky top-0 z-50 bg-brand-dark/80 backdrop-blur border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="index.html#projects" class="flex items-center gap-2 text-slate-400 hover:text-brand-accent transition text-sm font-semibold">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Voltar ao portfólio
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+                <a href="#contexto" class="hover:text-white transition">Contexto</a>
+                <a href="#problema" class="hover:text-white transition">Problema</a>
+                <a href="#arquitetura" class="hover:text-white transition">Arquitetura</a>
+                <a href="#tecnicas" class="hover:text-white transition">Técnicas</a>
+                <a href="#avaliacao" class="hover:text-white transition">Avaliação</a>
+                <a href="#roadmap" class="hover:text-white transition">Roadmap</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative px-6 py-16 md:py-24 bg-gradient-to-b from-brand-dark to-slate-900 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+            <div>
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="text-xs px-3 py-1 rounded-full border border-brand-accent/40 text-brand-accent bg-brand-accent/10 font-semibold">Agentic RAG</span>
+                    <span class="text-xs px-3 py-1 rounded-full border border-purple-400/40 text-purple-300 bg-purple-500/10 font-semibold">Projeto de aprendizado</span>
+                    <span class="text-xs px-3 py-1 rounded-full border border-slate-700 text-slate-400">Em desenvolvimento</span>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
+                    Copiloto de Suporte
+                </h1>
+                <p class="text-base md:text-xl text-slate-400 leading-relaxed max-w-xl">
+                    Um agente que responde perguntas de uma equipe de suporte combinando dados estruturados (tickets) e conhecimento em texto (manuais e políticas). Ele decide onde buscar, corrige as próprias falhas e verifica a resposta antes de entregá-la.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="https://github.com/YuriKievBarreto/Copiloto-de-suporte" target="_blank" rel="noreferrer"
+                       class="px-6 py-3 sm:py-2 bg-brand-accent text-brand-dark font-semibold rounded-full hover:bg-sky-300 transition shadow-[0_0_20px_rgba(56,189,248,0.3)] text-center">
+                        Ver repositório
+                    </a>
+                    <a href="#contexto" class="px-6 py-3 sm:py-2 border border-slate-600 rounded-full hover:bg-slate-800 transition text-center">
+                        Por que este projeto
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <div class="absolute inset-0 bg-purple-500 rounded-xl blur-2xl opacity-10 group-hover:opacity-20 transition duration-500"></div>
+                <div class="relative rounded-xl overflow-hidden border border-slate-700 shadow-xl bg-brand-card">
+                    <img src="images/copiloto_suporte.png" alt="Ilustração do Copiloto de Suporte" class="w-full h-64 md:h-80 object-cover">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ficha rápida -->
+    <section class="py-10 border-b border-slate-800 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Status</p>
+                <p class="font-semibold text-white">Em desenvolvimento</p>
+            </div>
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Dados</p>
+                <p class="font-semibold text-white">Sintéticos (fictícios)</p>
+            </div>
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Foco</p>
+                <p class="font-semibold text-white">Orquestração e técnicas agênticas</p>
+            </div>
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Período</p>
+                <p class="font-semibold text-white">[mês/ano] até hoje</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contexto: por que este projeto existe -->
+    <section id="contexto" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="flask-conical" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Por que este projeto existe</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                O Copiloto de Suporte é o meu laboratório. Nele trabalho conceitos e testo técnicas de Agentic RAG num cenário realista e profissional, para depois levar o que funcionar ao projeto principal, o Assistente Institucional.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-900/50 rounded-lg flex items-center justify-center text-blue-400">
+                            <i data-lucide="bot" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">Assistente Institucional</h3>
+                            <p class="text-xs text-slate-500">Projeto principal</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-slate-400 text-sm leading-relaxed list-disc pl-5 marker:text-slate-600">
+                        <li>Problema real, com dados reais do IFPB.</li>
+                        <li>Também é pesquisa do PIBITI, com foco em medir como cada bloco do RAG afeta a qualidade.</li>
+                        <li>Um RAG sobre uma única base de documentos.</li>
+                    </ul>
+                    <a href="assistente-institucional.html" class="inline-flex items-center gap-1 mt-4 text-sm text-brand-accent hover:underline">
+                        Ver a página do projeto <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl border-purple-400/30">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-purple-900/40 rounded-lg flex items-center justify-center text-purple-400">
+                            <i data-lucide="life-buoy" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white">Copiloto de Suporte</h3>
+                            <p class="text-xs text-slate-500">Laboratório de técnicas</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-slate-400 text-sm leading-relaxed list-disc pl-5 marker:text-slate-600">
+                        <li>Cenário profissional de helpdesk, com dados sintéticos e controlados.</li>
+                        <li>Foco em orquestração: duas fontes de dados, decisões do agente e verificação da resposta.</li>
+                        <li>Cada técnica é isolada e avaliada antes de ser considerada para o projeto principal.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-500 mt-4 flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                Todos os dados (clientes, tickets, manuais e políticas) são fictícios e gerados para este projeto. Nenhuma informação real é usada.
+            </p>
+        </div>
+    </section>
+
+    <!-- O problema -->
+    <section id="problema" class="py-16 border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-10">
+                <i data-lucide="split" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">O problema</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <div>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Em uma equipe de suporte, a informação vive em dois mundos que não conversam. Muitas perguntas reais precisam dos dois ao mesmo tempo, e hoje isso exige abrir o painel, consultar o banco e ainda procurar no manual.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                        <div class="glass-effect p-5 rounded-xl">
+                            <i data-lucide="database" class="w-5 h-5 text-brand-accent mb-2"></i>
+                            <h3 class="font-bold text-white mb-1">Dados estruturados</h3>
+                            <p class="text-slate-400 text-sm">Tickets, clientes, agentes e prazos. Respondem a "quantos", "quais" e "quem".</p>
+                        </div>
+                        <div class="glass-effect p-5 rounded-xl">
+                            <i data-lucide="book-open" class="w-5 h-5 text-brand-accent mb-2"></i>
+                            <h3 class="font-bold text-white mb-1">Conhecimento em texto</h3>
+                            <p class="text-slate-400 text-sm">Manuais, FAQ, políticas e soluções antigas. Respondem a "como fazer" e "o que a regra diz".</p>
+                        </div>
+                    </div>
+
+                    <blockquote class="border-l-4 border-brand-accent pl-4 text-slate-300 italic leading-relaxed">
+                        "Quais clientes Enterprise estouraram o SLA este mês e qual era o prazo previsto?"
+                    </blockquote>
+                </div>
+
+                <!-- Exemplo ilustrativo -->
+                <div class="glass-effect rounded-xl p-5 md:p-6">
+                    <div class="flex items-center gap-2 mb-5 pb-4 border-b border-slate-700">
+                        <i data-lucide="bot" class="w-5 h-5 text-brand-accent"></i>
+                        <span class="font-semibold text-white">Copiloto de Suporte</span>
+                        <span class="ml-auto text-xs text-slate-500">exemplo ilustrativo (planejado)</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-end">
+                            <div class="max-w-[90%] bg-brand-accent text-brand-dark rounded-2xl rounded-br-sm px-4 py-2 text-sm font-medium">
+                                Quantos tickets de cobrança estão abertos e o que a política diz sobre reembolso?
+                            </div>
+                        </div>
+
+                        <!-- Rastro do agente -->
+                        <div class="bg-slate-900/60 border border-slate-700 rounded-lg px-4 py-3 text-xs text-slate-400 space-y-2">
+                            <p class="flex items-center gap-2"><i data-lucide="route" class="w-3.5 h-3.5 text-brand-accent"></i> Planner: pergunta mista, usar as duas fontes</p>
+                            <p class="flex items-center gap-2"><i data-lucide="database" class="w-3.5 h-3.5 text-brand-accent"></i> SQL: contar tickets abertos da categoria cobrança</p>
+                            <p class="flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5 text-brand-accent"></i> Vetorial: política de reembolso, filtrada por categoria</p>
+                            <p class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-accent"></i> Verificação: resposta sustentada pelas duas evidências</p>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <div class="max-w-[95%] bg-brand-card border border-slate-700 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-300 leading-relaxed">
+                                Há X tickets de cobrança abertos. Segundo a política de reembolso...
+                                <div class="mt-3 pt-3 border-t border-slate-700 flex flex-wrap items-center gap-2">
+                                    <span class="text-xs text-slate-500">Fontes:</span>
+                                    <span class="text-xs px-2 py-1 bg-slate-800 text-brand-accent rounded flex items-center gap-1">
+                                        <i data-lucide="database" class="w-3 h-3"></i> PostgreSQL, tickets
+                                    </span>
+                                    <span class="text-xs px-2 py-1 bg-slate-800 text-brand-accent rounded flex items-center gap-1">
+                                        <i data-lucide="file-text" class="w-3 h-3"></i> Qdrant, política de reembolso
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipos de pergunta -->
+            <h3 class="text-xl font-bold mt-14 mb-6">Tipos de pergunta atendidos</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors flex flex-col">
+                    <div class="w-10 h-10 bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 text-blue-400">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Analítica</h4>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded self-start mb-3">PostgreSQL</span>
+                    <p class="text-slate-400 text-sm">"Qual o tempo médio de resolução dos tickets de integração este mês?"</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors flex flex-col">
+                    <div class="w-10 h-10 bg-indigo-900/50 rounded-lg flex items-center justify-center mb-4 text-indigo-400">
+                        <i data-lucide="list-checks" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Procedimental</h4>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded self-start mb-3">Qdrant</span>
+                    <p class="text-slate-400 text-sm">"Como o cliente redefine a senha de administrador?"</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors flex flex-col">
+                    <div class="w-10 h-10 bg-teal-900/50 rounded-lg flex items-center justify-center mb-4 text-teal-400">
+                        <i data-lucide="combine" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Mista</h4>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded self-start mb-3">Ambas as fontes</span>
+                    <p class="text-slate-400 text-sm">"Quantos tickets de cobrança estão abertos e o que a política diz sobre reembolso?"</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors flex flex-col">
+                    <div class="w-10 h-10 bg-slate-700/50 rounded-lg flex items-center justify-center mb-4 text-slate-300">
+                        <i data-lucide="ban" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Fora do escopo</h4>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded self-start mb-3">Nenhuma</span>
+                    <p class="text-slate-400 text-sm">"Qual a previsão do tempo?" O sistema recusa ou admite que não sabe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arquitetura -->
+    <section id="arquitetura" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="network" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Arquitetura</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                Um grafo de decisão orquestrado com LangGraph. A pergunta é dividida em etapas, executada uma a uma e, se a evidência não bastar, o plano é ajustado. Todos os laços de correção têm limite de tentativas guardado no estado do grafo, para evitar ciclos infinitos.
+            </p>
+
+            <div class="glass-effect rounded-xl p-6 md:p-8">
+                <div class="flex flex-col items-center gap-3">
+
+                    <div class="bg-brand-card border border-slate-700 rounded-lg px-6 py-3 text-center">
+                        <p class="font-semibold text-white">Pergunta do usuário</p>
+                    </div>
+
+                    <i data-lucide="arrow-down" class="w-5 h-5 text-slate-500"></i>
+
+                    <div class="bg-brand-card border border-brand-accent/50 rounded-lg px-6 py-3 text-center w-full max-w-md">
+                        <p class="font-semibold text-white">Planner</p>
+                        <p class="text-xs text-slate-400 mt-1">Divide a pergunta em etapas</p>
+                    </div>
+
+                    <i data-lucide="arrow-down" class="w-5 h-5 text-slate-500"></i>
+
+                    <div class="bg-brand-card border border-slate-700 rounded-lg p-4 w-full">
+                        <p class="font-semibold text-white text-center">Executor</p>
+                        <p class="text-xs text-slate-400 text-center mt-1 mb-4">Roda uma etapa por vez. Cada etapa segue pelo ramo SQL ou pelo ramo vetorial (RAG).</p>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+
+                            <div class="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
+                                <p class="font-semibold text-white text-center mb-3 flex items-center justify-center gap-2">
+                                    <i data-lucide="database" class="w-4 h-4 text-brand-accent"></i> Ramo SQL
+                                </p>
+                                <ol class="space-y-2 text-xs text-slate-300 text-center">
+                                    <li class="bg-slate-800 rounded p-2">Reescrita e decomposição</li>
+                                    <li class="bg-slate-800 rounded p-2">Gerar SQL</li>
+                                    <li class="bg-slate-800 rounded p-2">Validar e executar (somente leitura)</li>
+                                    <li class="bg-slate-800 rounded p-2">Autocorreção se falhar ou vier vazio</li>
+                                </ol>
+                            </div>
+
+                            <div class="bg-slate-900/50 border border-slate-700 rounded-lg p-4">
+                                <p class="font-semibold text-white text-center mb-3 flex items-center justify-center gap-2">
+                                    <i data-lucide="search" class="w-4 h-4 text-brand-accent"></i> Ramo vetorial (RAG)
+                                </p>
+                                <ol class="space-y-2 text-xs text-slate-300 text-center">
+                                    <li class="bg-slate-800 rounded p-2">Reescrita da consulta</li>
+                                    <li class="bg-slate-800 rounded p-2">Busca no Qdrant, com filtro por categoria</li>
+                                    <li class="bg-slate-800 rounded p-2">CRAG avalia a relevância dos trechos</li>
+                                    <li class="bg-slate-800 rounded p-2">Reescreve e busca de novo se irrelevante</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-400 flex items-center justify-center gap-2 text-center mt-4">
+                            <i data-lucide="link" class="w-4 h-4 text-brand-accent shrink-0"></i>
+                            Em perguntas mistas, o resultado do SQL vira filtro de metadados na busca vetorial.
+                        </p>
+                    </div>
+
+                    <i data-lucide="arrow-down" class="w-5 h-5 text-slate-500"></i>
+
+                    <div class="bg-brand-card border border-slate-700 rounded-lg px-6 py-3 text-center w-full max-w-md">
+                        <p class="font-semibold text-white">Síntese</p>
+                        <p class="text-xs text-slate-400 mt-1">Monta a resposta com as evidências e cita as fontes</p>
+                    </div>
+
+                    <i data-lucide="arrow-down" class="w-5 h-5 text-slate-500"></i>
+
+                    <div class="bg-brand-card border border-brand-accent/50 rounded-lg px-6 py-3 text-center w-full max-w-md">
+                        <p class="font-semibold text-white">Crítico</p>
+                        <p class="text-xs text-slate-400 mt-1">Verifica se a resposta é fundamentada</p>
+                    </div>
+
+                    <i data-lucide="arrow-down" class="w-5 h-5 text-slate-500"></i>
+
+                    <div class="bg-slate-800/60 border border-green-500/30 rounded-lg px-6 py-3 text-center w-full max-w-md">
+                        <p class="text-sm font-semibold text-green-400 flex items-center justify-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> Aprovada</p>
+                        <p class="text-xs text-slate-400 mt-1">Entrega a resposta ao usuário</p>
+                    </div>
+                </div>
+
+                <!-- Desvios do fluxo principal -->
+                <div class="mt-8 pt-6 border-t border-slate-700">
+                    <p class="text-sm font-semibold text-white text-center mb-4">Desvios do fluxo principal</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4">
+                            <p class="font-semibold text-white text-center mb-2 flex items-center justify-center gap-2">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4 text-brand-accent"></i> Replanner
+                            </p>
+                            <p class="text-xs text-slate-400 text-center leading-relaxed">
+                                Entra quando uma etapa falha, a evidência é insuficiente ou o Crítico rejeita a resposta. Ajusta o plano e devolve ao Executor.
+                            </p>
+                        </div>
+
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4">
+                            <p class="font-semibold text-white text-center mb-2 flex items-center justify-center gap-2">
+                                <i data-lucide="ban" class="w-4 h-4 text-slate-400"></i> Recusa
+                            </p>
+                            <p class="text-xs text-slate-400 text-center leading-relaxed">
+                                Acionada quando a pergunta está fora do escopo ou não há como respondê-la. Explica por que não pode responder.
+                            </p>
+                        </div>
+
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4">
+                            <p class="font-semibold text-white text-center mb-2 flex items-center justify-center gap-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-brand-accent"></i> Limite de replanejamentos
+                            </p>
+                            <p class="text-xs text-slate-400 text-center leading-relaxed">
+                                Ao atingir o limite, o grafo encerra com a melhor resposta disponível em vez de entrar em loop.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Técnicas -->
+    <section id="tecnicas" class="py-16 border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="layers" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Técnicas de Agentic RAG</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                Cada técnica ataca uma falha diferente do pipeline, e juntas formam camadas de proteção.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <i data-lucide="route" class="w-6 h-6 text-brand-accent"></i>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Entrada</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Planner</h3>
+                    <p class="text-xs text-slate-500 mb-1">Falha que evita</p>
+                    <p class="text-slate-400 text-sm">Ao dividir a tarefa em passos menores e deixar explícitas as dependências entre eles, o agente tem menos chance de se perder no meio do caminho.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <i data-lucide="scissors" class="w-6 h-6 text-brand-accent"></i>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Antes da busca</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Transformação de consulta</h3>
+                    <p class="text-xs text-slate-500 mb-1">Falha que evita</p>
+                    <p class="text-slate-400 text-sm">Pergunta vaga ou composta que nenhuma busca única resolve. Usa reescrita e decomposição.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <i data-lucide="database" class="w-6 h-6 text-brand-accent"></i>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Ramo SQL</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Text-to-SQL agêntico</h3>
+                    <p class="text-xs text-slate-500 mb-1">Falha que evita</p>
+                    <p class="text-slate-400 text-sm">SQL com erro, coluna inexistente ou resultado vazio, com autocorreção.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <i data-lucide="search-check" class="w-6 h-6 text-brand-accent"></i>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Ramo vetorial</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">RAG corretivo (CRAG)</h3>
+                    <p class="text-xs text-slate-500 mb-1">Falha que evita</p>
+                    <p class="text-slate-400 text-sm">Trechos irrelevantes chegando ao gerador.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors sm:col-span-2 lg:col-span-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-brand-accent"></i>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Saída</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Self-RAG (fundamentação e utilidade)</h3>
+                    <p class="text-xs text-slate-500 mb-1">Falha que evita</p>
+                    <p class="text-slate-400 text-sm">Alucinação, e resposta que não responde à pergunta.</p>
+                </div>
+            </div>
+
+            <!-- Como se complementam -->
+            <h3 class="text-xl font-bold mt-14 mb-6">Como se complementam</h3>
+            <ul class="grid md:grid-cols-2 gap-4 text-sm text-slate-400 leading-relaxed">
+                <li class="flex gap-3 glass-effect p-4 rounded-xl">
+                    <i data-lucide="repeat" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
+                    A autocorreção de SQL e o CRAG seguem o mesmo princípio (avaliar o resultado e tentar de novo), aplicado a fontes diferentes.
+                </li>
+                <li class="flex gap-3 glass-effect p-4 rounded-xl">
+                    <i data-lucide="recycle" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
+                    O nó de reescrita é reaproveitado na entrada e no laço corretivo.
+                </li>
+                <li class="flex gap-3 glass-effect p-4 rounded-xl">
+                    <i data-lucide="scale" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
+                    O Self-RAG julga a resposta contra as duas evidências e, se ela não for útil, devolve o controle ao roteador.
+                </li>
+                <li class="flex gap-3 glass-effect p-4 rounded-xl">
+                    <i data-lucide="link" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
+                    Em perguntas mistas, o resultado do SQL alimenta os filtros de metadados da busca vetorial.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Dados -->
+    <section id="dados" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="database" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Dados</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                Dois bancos de propósito: o objetivo é exercitar a orquestração entre duas fontes diferentes, e não usar tudo em um só lugar.
+            </p>
+
+            <div class="grid md:grid-cols-[1fr_auto_1fr] gap-4 items-stretch">
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="database" class="w-6 h-6 text-brand-accent"></i>
+                        <h3 class="text-lg font-bold text-white">PostgreSQL</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-1">Conteúdo</p>
+                    <p class="text-slate-400 text-sm mb-3">Clientes, agentes, tickets e comentários.</p>
+                    <p class="text-xs text-slate-500 mb-1">Volume alvo</p>
+                    <p class="text-slate-400 text-sm">Cerca de 200 clientes e 2.000 tickets.</p>
+                </div>
+
+                <div class="flex md:flex-col items-center justify-center gap-2 text-xs text-slate-400 py-2">
+                    <i data-lucide="link" class="w-5 h-5 text-brand-accent"></i>
+                    <span class="text-center">elo: <strong class="text-white">categoria</strong></span>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="database" class="w-6 h-6 text-brand-accent"></i>
+                        <h3 class="text-lg font-bold text-white">Qdrant</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-1">Conteúdo</p>
+                    <p class="text-slate-400 text-sm mb-3">Manuais, FAQ, políticas (SLA, reembolso, escalonamento) e soluções de tickets resolvidos.</p>
+                    <p class="text-xs text-slate-500 mb-1">Volume alvo</p>
+                    <p class="text-slate-400 text-sm">15 a 20 documentos em Markdown.</p>
+                </div>
+            </div>
+
+            <p class="text-slate-500 text-sm mt-4">
+                A coluna categoria do PostgreSQL corresponde ao campo categoria no payload dos chunks no Qdrant. Os prazos de SLA nos documentos são consistentes com os dados dos tickets, para que as perguntas mistas tenham resposta coerente.
+            </p>
+
+            <!-- Segurança -->
+            <h3 class="text-xl font-bold mt-14 mb-6">Segurança</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-effect p-5 rounded-xl">
+                    <i data-lucide="lock" class="w-5 h-5 text-brand-accent mb-3"></i>
+                    <h4 class="font-bold text-white mb-1 text-sm">Usuário somente leitura</h4>
+                    <p class="text-slate-400 text-sm">Acesso restrito às tabelas necessárias. A validação no código complementa essa permissão, mas não a substitui.</p>
+                </div>
+                <div class="glass-effect p-5 rounded-xl">
+                    <i data-lucide="filter" class="w-5 h-5 text-brand-accent mb-3"></i>
+                    <h4 class="font-bold text-white mb-1 text-sm">Validação da consulta</h4>
+                    <p class="text-slate-400 text-sm">Apenas SELECT, tabelas existentes e LIMIT obrigatório.</p>
+                </div>
+                <div class="glass-effect p-5 rounded-xl">
+                    <i data-lucide="timer" class="w-5 h-5 text-brand-accent mb-3"></i>
+                    <h4 class="font-bold text-white mb-1 text-sm">Timeout</h4>
+                    <p class="text-slate-400 text-sm">Toda consulta gerada tem tempo máximo de execução.</p>
+                </div>
+                <div class="glass-effect p-5 rounded-xl">
+                    <i data-lucide="file-warning" class="w-5 h-5 text-brand-accent mb-3"></i>
+                    <h4 class="font-bold text-white mb-1 text-sm">Texto é dado, não instrução</h4>
+                    <p class="text-slate-400 text-sm">Conteúdo vindo do banco e dos documentos nunca é tratado como comando.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliação -->
+    <section id="avaliacao" class="py-16 border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="gauge" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Como vou medir a qualidade</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                Um conjunto de cerca de 30 perguntas (SQL, vetoriais, mistas e fora do escopo), cada uma com a resposta esperada. As respostas de SQL são conferidas executando a consulta à mão e as demais métricas usam o RAGAS. Os resultados são mostrados como acertos sobre o total e separados por categoria, e serão preenchidos conforme cada fase for concluída.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[0/30]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Plano</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Acerto do plano</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Se o Planner escolheu as fontes certas (SQL, vetorial, as duas ou nenhuma) e, nas perguntas mistas, a ordem correta das etapas.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[0/0]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Ramo SQL</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">SQL correto</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Se a consulta gerada devolve o mesmo resultado que a consulta escrita à mão.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[00%]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Ramo vetorial</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Context recall</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Quanto da informação necessária para a resposta esperada aparece nos trechos recuperados pela busca.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[00%]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Saída</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Fidelidade ao contexto</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Quanto da resposta é sustentado pelas evidências recuperadas, sem informação inventada.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[0/30]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Saída</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Correção da resposta</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Se a resposta final está certa em relação à resposta esperada. Uma resposta pode ser fiel ao contexto e ainda assim errada, por isso as duas são medidas.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[0/0] · [0/0]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Escopo</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Recusa correta e indevida</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Nas perguntas fora do escopo, quantas vezes o sistema recusa em vez de inventar. Nas perguntas válidas, quantas vezes recusa por engano.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[0 → 0]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Laços de correção</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Efeito do Crítico e do Replanner</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Compara a fidelidade do fluxo com e sem o Crítico e conta quantas perguntas só foram respondidas depois de um replanejamento.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="text-3xl font-bold text-brand-accent">[0 s]</p>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Custo</span>
+                    </div>
+                    <h3 class="font-semibold text-white mt-1">Latência e chamadas ao LLM</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Tempo e número de chamadas ao modelo por pergunta, para mostrar o custo de planejar, criticar e replanejar.</p>
+                </div>
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <p class="text-3xl font-bold text-brand-accent">~30</p>
+                    <h3 class="font-semibold text-white mt-1">Perguntas de teste</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Um conjunto pequeno, útil para comparar versões entre si, mas não para estimar o desempenho geral.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que levo para o projeto principal -->
+    <section id="aplicacao" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+
+
+            
+
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="arrow-right-left" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">O que levo para o projeto principal</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                A ideia é testar cada técnica aqui, onde o cenário é controlado, e só então decidir se ela vale a complexidade no Assistente Institucional. Estas são as hipóteses a validar.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="scissors" class="w-5 h-5 text-brand-accent"></i>
+                        <h3 class="font-bold text-white">Planejamento e decomposição de perguntas</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Hipótese: dividir perguntas compostas ajuda quando a resposta está em mais de um documento.</p>
+                </div>
+
+
+                
+
+                
+
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="search-check" class="w-5 h-5 text-brand-accent"></i>
+                        <h3 class="font-bold text-white">Avaliação de relevância (CRAG)</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Hipótese: filtrar trechos irrelevantes antes da geração pode melhorar a precisão do contexto.</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-brand-accent"></i>
+                        <h3 class="font-bold text-white">Verificação da resposta (Self-RAG)</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">Hipótese: uma checagem final de fundamentação pode elevar o faithfulness. </p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="route" class="w-5 h-5 text-brand-accent"></i>
+                        <h3 class="font-bold text-white">Avaliação da geração(Critic)</h3>
+                    </div>
+
+                   <p class="text-slate-400 text-sm leading-relaxed">Hipótese: verificar se a resposta é <strong>fundamentada pelo contexto recuperado</strong> e se de fato responde à pergunta inicial, e devolver os casos rejeitados ao Replanner, aumenta a fidelidade da resposta final ao contexto em comparação com o mesmo fluxo sem o Crítico.</p>
+                </div>
+            </div>
+
+            <p class="mt-6">
+                <a href="assistente-institucional.html#pesquisa" class="inline-flex items-center gap-1 text-sm text-brand-accent hover:underline">
+                    Ver a pesquisa no Assistente Institucional <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-16 border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-10">
+                <i data-lucide="route" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Roadmap</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 1: base de dados e ferramentas</p>
+                            <p class="text-slate-400 text-sm">Dados sintéticos, esquema, indexação e as ferramentas de busca (SQL e vetorial) isoladas.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 2: ramos SQL e vetorial</p>
+                            <p class="text-slate-400 text-sm">SQL com validação e autocorreção. Busca vetorial com avaliação e reescrita.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 3: roteador</p>
+                            <p class="text-slate-400 text-sm">Escolha da fonte, com rota de fora do escopo.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 4: Planner</p>
+                            <p class="text-slate-400 text-sm">Decomposição da pergunta e planejamento em passos, evidenciando possíveis dependências entre eles.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 5: Self-RAG com nó Critic</p>
+                            <p class="text-slate-400 text-sm">Verificação na saída, com limite de iterações.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="loader" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 6: memória, API e interface</p>
+                            <p class="text-slate-400 text-sm">Memória de conversa, API e uma interface simples.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-brand-accent rounded">Em andamento</span>
+                        
+                    </li>
+
+
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="circle-dashed" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Fase 7: checkpointer, Human-in-the-loop e interações</p>
+                            <p class="text-slate-400 text-sm">Persistência do estado do grafo com checkpointer e aprovação humana do plano antes da execução.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded">Planejado</span>
+                        
+                    </li>
+                </ul>
+
+                <div class="space-y-8">
+                    <!-- Decisões -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Decisões de projeto</h3>
+                        <ul class="space-y-3 text-sm text-slate-400 leading-relaxed">
+                            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-accent shrink-0"></i> <span><strong class="text-slate-200">Dois bancos em vez de pgvector:</strong> o objetivo é exercitar a orquestração entre duas fontes. A busca vetorial fica atrás de uma interface única, o que permite trocar a implementação depois.</span></li>
+                            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-accent shrink-0"></i> <span><strong class="text-slate-200">Qdrant:</strong> filtros por payload fortes, essenciais para ligar o resultado do SQL à busca vetorial, e execução simples via Docker.</span></li>
+                            <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-brand-accent shrink-0"></i> <span><strong class="text-slate-200">Agente somente leitura:</strong> reduz o risco de ações destrutivas e simplifica a validação.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Limitações -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Limitações conhecidas</h3>
+                        <ul class="space-y-3 text-sm text-slate-400 leading-relaxed">
+                            <li class="flex gap-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-slate-500 shrink-0"></i> <span>Dados sintéticos têm menos ruído que dados reais, o que tende a deixar o text-to-SQL e o roteador mais acertivos do que seriam em produção.</span></li>
+                            <li class="flex gap-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-slate-500 shrink-0"></i> <span>A avaliação usa poucas perguntas, boa para comparar versões, mas não para estimar o desempenho geral.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Fora do escopo -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Fora do escopo atual</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs px-3 py-1.5 border border-slate-600 text-slate-300 rounded-full">Multi-agente com supervisor</span>
+                           
+                            <span class="text-xs px-3 py-1.5 border border-slate-600 text-slate-300 rounded-full">Busca híbrida</span>
+                            <span class="text-xs px-3 py-1.5 border border-slate-600 text-slate-300 rounded-full">Operações de escrita no banco</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-6">
+                <i data-lucide="code-2" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Stack</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Python</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">LangGraph</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">LangChain</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">PostgreSQL</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Qdrant</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">BAAI/bge-m3</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Unstructured</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">FastAPI</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Docker</span>
+                <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">pytest</span>
+                
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="py-20 px-6 w-full max-w-6xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Quer acompanhar o projeto?</h2>
+        <p class="text-slate-400 max-w-xl mx-auto mb-8">
+            O repositório está aberto no GitHub e o README é atualizado conforme as fases avançam.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://github.com/YuriKievBarreto/Copiloto-de-suporte" target="_blank" rel="noreferrer"
+               class="px-6 py-3 sm:py-2 bg-brand-accent text-brand-dark font-semibold rounded-full hover:bg-sky-300 transition shadow-[0_0_20px_rgba(56,189,248,0.3)] text-center">
+                Repositório no GitHub
+            </a>
+            <a href="assistente-institucional.html" class="px-6 py-3 sm:py-2 border border-slate-600 rounded-full hover:bg-slate-800 transition text-center">
+                Ver o Assistente Institucional
+            </a>
+            <a href="index.html#contact" class="px-6 py-3 sm:py-2 border border-slate-600 rounded-full hover:bg-slate-800 transition text-center">
+                Entrar em contato
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800 text-center text-slate-500 text-sm bg-brand-dark">
+        <p>&copy; 2025 Yuri Kiev. Todos os direitos reservados.</p>
+        <p class="mt-2 text-xs text-slate-600">Desenvolvido com HTML, Tailwind e Paixão por IA</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

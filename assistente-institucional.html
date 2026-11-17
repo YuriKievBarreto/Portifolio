@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente Institucional - IFPB | Yuri Kiev</title>
+
+    <!-- Tailwind CSS (mesmo setup do portfólio) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fontes do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><text x='32' y='43' font-size='30' font-weight='700' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif'>YK</text></svg>">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 5rem;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Área reservada para imagens / diagramas ainda não prontos */
+        .placeholder-box {
+            background-image: repeating-linear-gradient(
+                135deg,
+                rgba(148, 163, 184, 0.06) 0,
+                rgba(148, 163, 184, 0.06) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+
+        /* Linha vertical da timeline do pipeline */
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 19px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, #38bdf8, rgba(56, 189, 248, 0.05));
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            accent: '#38bdf8',
+                            card: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-gray-100 selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Barra de navegação -->
+    <nav class="sticky top-0 z-50 bg-brand-dark/80 backdrop-blur border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="index.html#projects" class="flex items-center gap-2 text-slate-400 hover:text-brand-accent transition text-sm font-semibold">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Voltar ao portfólio
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+                <a href="#problema" class="hover:text-white transition">Problema</a>
+                <a href="#solucao" class="hover:text-white transition">Solução</a>
+                <a href="#arquitetura" class="hover:text-white transition">Arquitetura</a>
+                <a href="#avaliacao" class="hover:text-white transition">Avaliação</a>
+                <a href="#stack" class="hover:text-white transition">Stack</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative px-6 py-16 md:py-24 bg-gradient-to-b from-brand-dark to-slate-900 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+            <div>
+                <div class="flex items-center gap-2 mb-5">
+                    <span class="text-xs px-3 py-1 rounded-full border border-brand-accent/40 text-brand-accent bg-brand-accent/10 font-semibold">RAG</span>
+                    <span class="text-xs px-3 py-1 rounded-full border border-slate-700 text-slate-400">Em desenvolvimento</span>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
+                    Assistente Institucional - IFPB
+                </h1>
+                <p class="text-base md:text-xl text-slate-400 leading-relaxed max-w-xl">
+                    Um assistente que responde dúvidas de estudantes do campus Cajazeiras consultando documentos oficiais da instituição, em vez de exigir que eles procurem a informação em dezenas de páginas e PDFs.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="https://github.com/YuriKievBarreto/assistente-institucional" target="_blank" rel="noreferrer"
+                       class="px-6 py-3 sm:py-2 bg-brand-accent text-brand-dark font-semibold rounded-full hover:bg-sky-300 transition shadow-[0_0_20px_rgba(56,189,248,0.3)] text-center">
+                        Ver repositório
+                    </a>
+                    <a href="#solucao" class="px-6 py-3 sm:py-2 border border-slate-600 rounded-full hover:bg-slate-800 transition text-center">
+                        Como funciona
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagem principal (reaproveita a imagem do card do portfólio) -->
+            <div class="relative group">
+                <div class="absolute inset-0 bg-brand-accent rounded-xl blur-2xl opacity-10 group-hover:opacity-20 transition duration-500"></div>
+                <div class="relative rounded-xl overflow-hidden border border-slate-700 shadow-xl bg-brand-card">
+                    <img src="images/assistente_institucional.png" alt="Tela do Assistente Institucional" class="w-full h-64 md:h-80 object-cover">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ficha rápida -->
+    <section class="py-10 border-b border-slate-800 bg-slate-900/30">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Público</p>
+                <p class="font-semibold text-white">Estudantes do IFPB, Servidores e demais interessados</p>
+            </div>
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Fonte dos dados</p>
+                <p class="font-semibold text-white">Site oficial, campus Cajazeiras</p>
+            </div>
+            <div>
+                <p class="text-slate-500 text-sm mb-1">Papel</p>
+                <p class="font-semibold text-white">Backend, Chatbot RAG, Cloud</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- O problema -->
+    <section id="problema" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-10">
+                <i data-lucide="search-x" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">O problema</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-10">
+                <div class="lg:col-span-3 space-y-4 text-slate-400 leading-relaxed">
+                    <p>
+                        As informações que um estudante precisa (regras de estágio, prazos de editais, grade de cada curso, normas de colação de grau) estão espalhadas entre páginas do campus, editais em PDF, resoluções e regulamentos.
+                    </p>
+                    <p>
+                        Senti dificuldade <strong>antes mesmo de ingressar na instituição</strong>, quando precisei entender melhor sobre os cursos oferecidos e seus referentes processos seletivos. 
+                        <br><strong>A mesma dor</strong> foi relatada por pessoas que assumem outras funções no campus, como <strong>professores, coordenadores e membros à direção da instituição</strong>
+                    </p>
+                    <p>Na prática, isso aparece em situações como:</p>
+
+                    <ul class="list-disc pl-5 space-y-2 marker:text-slate-600">
+                        <li>Encontrar as diretrizes ou o resultado de um processo seletivo exige navegar por várias atualizações do mesmo edital.</li>
+
+                        <li>Revisar uma parte específica de um regimento exige primeiro buscar o documento e só então localizar o trecho, que ainda pode depender de outros documentos que complementam o regimento.</li>
+                        
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="glass-effect p-5 rounded-xl hover:border-brand-accent transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i data-lucide="files" class="w-5 h-5 text-brand-accent"></i>
+                            <h3 class="font-bold text-white">Informação dispersa</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm">Documentos em formatos e lugares diferentes, sem um ponto único de consulta.</p>
+                    </div>
+                    <div class="glass-effect p-5 rounded-xl hover:border-brand-accent transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i data-lucide="file-search" class="w-5 h-5 text-brand-accent"></i>
+                            <h3 class="font-bold text-white">Busca difícil</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm">A resposta muitas vezes está no meio de um PDF longo ou em um anexo de uma página.</p>
+                    </div>
+                    <div class="glass-effect p-5 rounded-xl hover:border-brand-accent transition-colors">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i data-lucide="clock" class="w-5 h-5 text-brand-accent"></i>
+                            <h3 class="font-bold text-white">Dúvidas repetidas</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm">Lorem ipsum dolor sit amet, a mesma pergunta chega à secretaria várias vezes. [ajustar]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A solução -->
+    <section id="solucao" class="py-16 border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="lightbulb" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">A solução</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-12 leading-relaxed">
+                O estudante pergunta em linguagem natural. O assistente busca os trechos certos nos documentos oficiais e responde com base neles, indicando de onde veio a informação.
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-10 items-start">
+
+                <!-- Exemplo de conversa (placeholder) -->
+                <div class="glass-effect rounded-xl p-5 md:p-6">
+                    <div class="flex items-center gap-2 mb-5 pb-4 border-b border-slate-700">
+                        <i data-lucide="bot" class="w-5 h-5 text-brand-accent"></i>
+                        <span class="font-semibold text-white">Assistente Institucional</span>
+                        <span class="ml-auto text-xs text-slate-500">exemplo ilustrativo</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-end">
+                            <div class="max-w-[85%] bg-brand-accent text-brand-dark rounded-2xl rounded-br-sm px-4 py-2 text-sm font-medium">
+                                Quantas vagas existem para monitoria de Algoritmos e Lógica de Programação?
+                            </div>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <div class="max-w-[90%] bg-brand-card border border-slate-700 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-300 leading-relaxed">
+                               Existem 02 vagas para monitoria de Algoritmos e Lógica de Programação.
+                                <div class="mt-3 pt-3 border-t border-slate-700 flex flex-wrap items-center gap-2">
+                                    <span class="text-xs text-slate-500">Fontes:</span>
+                                    <span class="text-xs px-2 py-1 bg-slate-800 text-brand-accent rounded flex items-center gap-1">
+                                        <i data-lucide="file-text" class="w-3 h-3"></i> Anexo I do EDITAL 03/2026 - COPROMIFPB/DG/CZ/REITORIA/IFPB
+                                    </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <div class="max-w-[85%] bg-brand-accent text-brand-dark rounded-2xl rounded-br-sm px-4 py-2 text-sm font-medium">
+                                E quais conteúdos serão abordados na prova de seleção do monitoria?
+                            </div>
+                        </div>
+
+                        <div class="flex justify-start">
+                            <div class="max-w-[90%] bg-brand-card border border-slate-700 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-300 leading-relaxed">
+                                <p>Os conteúdos abordados na prova de seleção de discentes monitores são:</p>
+                               <ul class="list-disc pl-4">
+                                    <li>Linguagem de programação C</li>
+                                    <li>Comandos deentrada e saída de dados</li>
+                                    <li>Manipulação de strings</li>
+                                    <li>Desvios condicionais</li>
+                                    <li>Comandos de repetição;</li>
+                                    <li>Vetores e matrizes</li> 
+                                    <li>Subprogramas; Recursividade.</li>
+                               </ul>
+                                <div class="mt-3 pt-3 border-t border-slate-700 flex flex-wrap items-center gap-2">
+                                    <span class="text-xs text-slate-500">Fontes:</span>
+                                    <span class="text-xs px-2 py-1 bg-slate-800 text-brand-accent rounded flex items-center gap-1">
+                                        <i data-lucide="file-text" class="w-3 h-3"></i> Anexo I do EDITAL 03/2026 - COPROMIFPB/DG/CZ/REITORIA/IFPB
+                                    </span>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline em etapas (é uma sequência real) -->
+                <div class="timeline relative space-y-8">
+                    <div class="relative flex gap-5">
+                        <div class="z-10 w-10 h-10 shrink-0 rounded-full bg-brand-card border-2 border-brand-accent flex items-center justify-center font-bold text-brand-accent">1</div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Coleta dos documentos</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Crawlers percorrem o site do campus e baixam cursos, páginas, editais, resoluções e regulamentos, formando o datalake do projeto.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-5">
+                        <div class="z-10 w-10 h-10 shrink-0 rounded-full bg-brand-card border-2 border-brand-accent flex items-center justify-center font-bold text-brand-accent">2</div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Processamento e chunking</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Os arquivos são convertidos e divididos em trechos respeitando a estrutura de títulos, com metadados padronizados para rastrear a origem.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-5">
+                        <div class="z-10 w-10 h-10 shrink-0 rounded-full bg-brand-card border-2 border-brand-accent flex items-center justify-center font-bold text-brand-accent">3</div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Indexação híbrida</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Cada trecho recebe um vetor denso (Amazon Titan Text Embeddings V2) e um vetor esparso (BM25), armazenados no Qdrant.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-5">
+                        <div class="z-10 w-10 h-10 shrink-0 rounded-full bg-brand-card border-2 border-brand-accent flex items-center justify-center font-bold text-brand-accent">4</div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Recuperação do contexto</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Dada a pergunta, o sistema busca os trechos mais relevantes, reordena os resultados e recupera o contexto maior ao redor de cada um.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex gap-5">
+                        <div class="z-10 w-10 h-10 shrink-0 rounded-full bg-brand-card border-2 border-brand-accent flex items-center justify-center font-bold text-brand-accent">5</div>
+                        <div>
+                            <h3 class="font-bold text-white mb-1">Geração da resposta</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Um modelo no Amazon Bedrock escreve a resposta usando apenas o contexto recuperado e devolve as fontes consultadas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arquitetura -->
+    <section id="arquitetura" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-4">
+                <i data-lucide="network" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Arquitetura</h2>
+            </div>
+            <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                Um frontend simples conversa por HTTP com um backend em camadas. O backend orquestra a busca nos bancos e a geração no Bedrock.
+            </p>
+
+            <!-- Diagrama simplificado em HTML. Pode ser trocado por uma imagem exportada do seu diagrama. -->
+            <div class="glass-effect rounded-xl p-6 md:p-8">
+                <div class="grid md:grid-cols-[1fr_auto_2fr_auto_1fr] gap-4 items-center">
+
+                    <div class="bg-brand-card border border-slate-700 rounded-lg p-4 text-center">
+                        <i data-lucide="monitor" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                        <p class="font-semibold text-white">Frontend</p>
+                        <p class="text-xs text-slate-400 mt-1">HTML, CSS e JS</p>
+                    </div>
+
+                    <div class="flex md:flex-col items-center justify-center text-slate-500 text-xs gap-1">
+                        <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                        <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        <span>HTTP</span>
+                    </div>
+
+                    <div class="bg-brand-card border border-brand-accent/50 rounded-lg p-4">
+                        <p class="font-semibold text-white text-center mb-3">Backend FastAPI</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-slate-800 rounded p-2 text-slate-300">API / rotas</div>
+                            <div class="bg-slate-800 rounded p-2 text-slate-300">Services</div>
+                            <div class="bg-slate-800 rounded p-2 text-slate-300">Chat / RAG</div>
+                        </div>
+                        <div class="mt-2 bg-slate-800 rounded p-2 text-center text-xs text-slate-300">Repositories</div>
+                    </div>
+
+                    <div class="flex md:flex-col items-center justify-center text-slate-500 text-xs gap-1">
+                        <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                        <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-3 text-center">
+                            <i data-lucide="database" class="w-5 h-5 text-brand-accent mx-auto mb-1"></i>
+                            <p class="text-sm font-semibold text-white">Qdrant</p>
+                            <p class="text-xs text-slate-400">vetores</p>
+                        </div>
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-3 text-center">
+                            <i data-lucide="database" class="w-5 h-5 text-brand-accent mx-auto mb-1"></i>
+                            <p class="text-sm font-semibold text-white">PostgreSQL</p>
+                            <p class="text-xs text-slate-400">dados estruturados</p>
+                        </div>
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-3 text-center">
+                            <i data-lucide="cloud" class="w-5 h-5 text-brand-accent mx-auto mb-1"></i>
+                            <p class="text-sm font-semibold text-white">Amazon Bedrock</p>
+                            <p class="text-xs text-slate-400">LLM e embeddings</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                            <!-- Subseção: Arquitetura de recuperação -->
+            <div class="mt-14">
+                <div class="flex items-center gap-3 mb-4">
+                    <i data-lucide="filter" class="text-brand-accent"></i>
+                    <h3 class="text-xl md:text-2xl font-bold">Pipeline de recuperação</h3>
+                </div>
+                <p class="text-slate-400 max-w-2xl mb-8 leading-relaxed">
+                    A recuperação primeiro amplia a busca (multiquery e busca híbrida) para não perder trechos relevantes,
+                    e depois afunila (deduplicação, reranking e top 4) para enviar ao LLM só o que mais importa.
+                </p>
+
+                <div class="glass-effect rounded-xl p-6 md:p-8 space-y-4">
+
+                    <!-- Linha 1 -->
+                    <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-4 items-stretch">
+
+                        <!-- 1. Pergunta -->
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4 text-center">
+                            <i data-lucide="message-circle" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">Pergunta</p>
+                            <p class="text-xs text-slate-400 mt-1">Entrada do usuário</p>
+                        </div>
+
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                            <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        </div>
+
+                        <!-- 2. Multiquery -->
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4 text-center">
+                            <i data-lucide="split" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">Multiquery</p>
+                            <p class="text-xs text-slate-400 mt-1">O LLM reescreve a pergunta em variações e mantém a original</p>
+                            <div class="flex flex-wrap justify-center gap-1 mt-3">
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">original</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">var. 2</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">var. 3</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">var. 4</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                            <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        </div>
+
+                        <!-- 3. Hybrid Search -->
+                        <div class="bg-brand-card border border-brand-accent/50 rounded-lg p-4 text-center">
+                            <i data-lucide="search" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">Hybrid Search</p>
+                            <p class="text-xs text-slate-400 mt-1">Dense (embeddings) + sparse (BM25) em cada consulta</p>
+                            <div class="flex flex-wrap justify-center gap-1 mt-3">
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">A</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">B</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">C</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-300">C</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">D</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-300">D</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">F</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">G</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-300">H</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                            <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        </div>
+
+                        <!-- 4. Dedup -->
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4 text-center">
+                            <i data-lucide="copy-minus" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">Deduplicação</p>
+                            <p class="text-xs text-slate-400 mt-1">Remove chunks repetidos entre as consultas</p>
+                            <div class="flex flex-wrap justify-center gap-1 mt-3">
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">A</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">B</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">C</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">G</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">D</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">F</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Continuação: conector em cotovelo (Dedup → Reranker) -->
+                    <!-- Desktop -->
+                    <div class="hidden md:block"
+                         style="margin-left: calc((100% - 156px) / 8); margin-right: calc((100% - 156px) / 8);">
+                        <div class="h-5 border-r-2 border-b-2 border-slate-600 rounded-br-xl"></div>
+                        <div class="relative h-5 border-l-2 border-slate-600">
+                            <span class="absolute left-0 bottom-0 -translate-x-1/2 w-0 h-0 border-x-[5px] border-x-transparent border-t-[7px] border-t-slate-500"></span>
+                        </div>
+                    </div>
+                    <!-- Mobile -->
+                    <div class="flex justify-center text-slate-500 md:hidden">
+                        <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                    </div>
+
+                    <!-- Linha 2 -->
+                    <div class="grid md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] gap-4 items-stretch">
+
+                        <!-- 5. Reranker -->
+                        <div class="bg-brand-card border border-brand-accent/50 rounded-lg p-4 text-center">
+                            <i data-lucide="arrow-up-down" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">Reranker</p>
+                            <p class="text-xs text-slate-400 mt-1">Reordena os candidatos por relevância para a pergunta</p>
+                            <div class="flex flex-wrap justify-center gap-1 mt-3">
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">1 F</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">2 C</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">3 D</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">4 A</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-300">5 B</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/10 border border-red-500/40 text-red-300">6 G</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                            <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        </div>
+
+                        <!-- 6. Top 4 -->
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4 text-center">
+                            <i data-lucide="list-checks" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">Top 4 docs</p>
+                            <p class="text-xs text-slate-400 mt-1">Só os 4 melhores seguem para o prompt</p>
+                            <div class="flex flex-wrap justify-center gap-1 mt-3">
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">F</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">C</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">D</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300">A</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                            <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        </div>
+
+                        <!-- 7. Prompt -->
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4">
+                            <i data-lucide="file-text" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white text-center">Prompt</p>
+                            <div class="grid grid-cols-1 gap-2 text-center text-xs mt-3">
+                                <div class="bg-slate-800 rounded p-2 text-slate-300">Contexto (4 chunks)</div>
+                                <div class="bg-slate-800 rounded p-2 text-slate-300">Histórico da conversa</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i data-lucide="arrow-right" class="w-5 h-5 hidden md:block"></i>
+                            <i data-lucide="arrow-down" class="w-5 h-5 md:hidden"></i>
+                        </div>
+
+                        <!-- 8. LLM -->
+                        <div class="bg-brand-card border border-slate-700 rounded-lg p-4 text-center">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-brand-accent mx-auto mb-2"></i>
+                            <p class="font-semibold text-white">LLM</p>
+                            <p class="text-xs text-slate-400 mt-1">Gera a resposta com base no contexto recuperado</p>
+                        </div>
+                    </div>
+
+                    <!-- Legenda -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 pt-4 text-xs text-slate-400">
+                        <span class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded bg-emerald-500/10 border border-emerald-500/40"></span> mantido
+                        </span>
+                        <span class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded bg-red-500/10 border border-red-500/40"></span> descartado (duplicado ou abaixo do corte)
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+               
+            </div>
+
+            <!-- Fontes de dados -->
+            <h3 class="text-xl font-bold mt-14 mb-6">De onde vêm os dados</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="w-10 h-10 bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 text-blue-400">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Cursos</h4>
+                    <p class="text-slate-400 text-sm">Informações de cada curso, coletadas do portal do estudante.</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="w-10 h-10 bg-indigo-900/50 rounded-lg flex items-center justify-center mb-4 text-indigo-400">
+                        <i data-lucide="scroll-text" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Documentos</h4>
+                    <p class="text-slate-400 text-sm">Editais, resoluções e regulamentos baixados do site oficial</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                    <div class="w-10 h-10 bg-teal-900/50 rounded-lg flex items-center justify-center mb-4 text-teal-400">
+                        <i data-lucide="layout-template" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">Páginas do campus</h4>
+                    <p class="text-slate-400 text-sm">Conteúdo das páginas por setor, junto com os anexos mais relevantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avaliação -->
+    <section id="avaliacao" class="py-16 border-b border-slate-800 bg-slate-900/50">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-4">
+            <i data-lucide="gauge" class="text-brand-accent"></i>
+            <h2 class="text-2xl md:text-3xl font-bold">Como medi a qualidade</h2>
+        </div>
+        <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+            Para saber se o assistente acerta, montei um conjunto de perguntas com respostas de referência, cobrindo cursos, regulamentos, resoluções, páginas e editais, incluindo perguntas sem resposta nos documentos.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+
+            <!-- Tamanho do conjunto de avaliação -->
+            <div class="glass-effect p-6 rounded-xl lg:col-span-2">
+                <p class="text-3xl font-bold text-brand-accent">[50]</p>
+                <h3 class="font-semibold text-white mt-1">Perguntas de avaliação</h3>
+                <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                    Perguntas reais de estudantes, cada uma com a resposta esperada e o documento onde ela está.
+                </p>
+            </div>
+
+            <!-- Faithfulness -->
+            <div class="glass-effect p-6 rounded-xl lg:col-span-2">
+                <div class="flex items-start justify-between gap-3">
+                    <p class="text-3xl font-bold text-brand-accent">[0.91]</p>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Geração</span>
+                </div>
+                <h3 class="font-semibold text-white mt-1">Faithfulness</h3>
+                <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                    Quanto da resposta é sustentado pelos trechos recuperados. Mede se o assistente inventa informação que não está nos documentos.
+                </p>
+            </div>
+
+            <!-- Context recall -->
+            <div class="glass-effect p-6 rounded-xl lg:col-span-2">
+                <div class="flex items-start justify-between gap-3">
+                    <p class="text-3xl font-bold text-brand-accent">[0.83]</p>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Recuperação</span>
+                </div>
+                <h3 class="font-semibold text-white mt-1">Context recall</h3>
+                <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                    Se a busca trouxe todas as informações necessárias para responder. Um valor baixo indica que algo importante ficou de fora.
+                </p>
+            </div>
+
+            <!-- Context precision -->
+            <div class="glass-effect p-6 rounded-xl lg:col-span-3">
+                <div class="flex items-start justify-between gap-3 ">
+                    <p class="text-3xl font-bold text-brand-accent">[0.80]</p>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Recuperação</span>
+                </div>
+                <h3 class="font-semibold text-white mt-1">Context precision</h3>
+                <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                    Se os trechos úteis aparecem nas primeiras posições da busca, com pouco ruído misturado. Mostra a qualidade da ordenação dos resultados.
+                </p>
+            </div>
+
+            <!-- Answer correctness -->
+            <div class="glass-effect p-6 rounded-xl lg:col-span-3">
+                <div class="flex items-start justify-between gap-3">
+                    <p class="text-3xl font-bold text-brand-accent">[0.73]</p>
+                    <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded">Resposta final</span>
+                </div>
+                <h3 class="font-semibold text-white mt-1">Answer correctness</h3>
+                <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                    Quão próxima a resposta está da resposta de referência, considerando os fatos e o sentido. É a nota mais direta de "o assistente acertou?".
+                </p>
+            </div>
+
+        </div>
+
+        <p class="text-xs text-slate-500 mt-4">Métricas calculadas com RAGAS.</p>
+    </div>
+</section>
+
+
+
+<!-- Pesquisa, estado atual e futuro -->
+<section id="pesquisa" class="py-16 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center gap-3 mb-4">
+            <i data-lucide="flask-conical" class="text-brand-accent"></i>
+            <h2 class="text-2xl md:text-3xl font-bold">Pesquisa, estado atual e futuro</h2>
+        </div>
+        <p class="text-slate-400 max-w-2xl mb-10 leading-relaxed">
+            O assistente também é um projeto de pesquisa. Além de construí-lo, investigo como reunir o conhecimento de uma instituição em um só lugar usando RAG e o que realmente faz diferença na qualidade das respostas.
+        </p>
+
+        <!-- Destaque PIBITI -->
+        <div class="glass-effect rounded-xl p-6 md:p-8 border-brand-accent/40 mb-14 flex flex-col md:flex-row gap-6 items-start">
+            <div class="w-12 h-12 shrink-0 bg-blue-900/50 rounded-lg flex items-center justify-center text-blue-400">
+                <i data-lucide="award" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <div class="flex flex-wrap items-center gap-3 mb-2">
+                    <h3 class="text-xl font-bold text-white">Projeto de pesquisa PIBITI</h3>
+                    <span class="text-xs px-3 py-1 rounded-full border border-brand-accent/40 text-brand-accent bg-brand-accent/10 font-semibold">IFPB</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-3">
+                    Desenvolvido no Programa Institucional de Bolsas de Iniciação em Desenvolvimento Tecnológico e Inovação (PIBITI). 
+                </p>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    <span class="text-white font-semibold">Pergunta de pesquisa:</span> como centralizar o conhecimento institucional disperso e torná-lo consultável com RAG, e como cada decisão de projeto afeta a qualidade das respostas?
+                </p>
+            </div>
+        </div>
+
+        <!-- Experimentos por bloco -->
+        <h3 class="text-xl font-bold mb-2">Investigação: o que muda em cada bloco</h3>
+        <p class="text-slate-400 max-w-2xl mb-8 text-sm leading-relaxed">
+            Altero um bloco da pipeline por vez, mantendo o restante igual, e meço o efeito com o mesmo conjunto de avaliação. Assim dá para atribuir cada diferença de desempenho a uma decisão específica. 
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+
+            <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="bug" class="w-5 h-5 text-brand-accent"></i>
+                    <h4 class="font-bold text-white">Coleta e metadados</h4>
+                </div>
+                <p class="text-slate-400 text-sm mb-3">Variações: padronização dos metadados, relação entre páginas e anexos</p>
+               
+              
+            </div>
+
+            <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="scissors" class="w-5 h-5 text-brand-accent"></i>
+                    <h4 class="font-bold text-white">Chunking</h4>
+                </div>
+                <p class="text-slate-400 text-sm mb-3">Variações: Por título, por tamanho fixo, com contexto do documento pai</p>
+                
+                
+            </div>
+
+            <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="binary" class="w-5 h-5 text-brand-accent"></i>
+                    <h4 class="font-bold text-white">Embeddings</h4>
+                </div>
+                <p class="text-slate-400 text-sm mb-3">Variações: Por diferentes modelos de embedding</p>
+                
+              
+            </div>
+
+            <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="search" class="w-5 h-5 text-brand-accent"></i>
+                    <h4 class="font-bold text-white">Recuperação</h4>
+                </div>
+                <p class="text-slate-400 text-sm mb-3">Variações:  Só densa, híbrida com BM25, com e sem reranking</p>
+               
+            </div>
+
+            <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-brand-accent"></i>
+                    <h4 class="font-bold text-white">Geração</h4>
+                </div>
+                <p class="text-slate-400 text-sm mb-3">Variações: O modelo de linguagem, uso de diferentes técnicas de prompt engineering</p>
+               
+             
+            </div>
+
+            <div class="glass-effect p-6 rounded-xl hover:border-brand-accent transition-colors">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="workflow" class="w-5 h-5 text-brand-accent"></i>
+                    <h4 class="font-bold text-white">Camada agêntica</h4>
+                </div>
+                <p class="text-slate-400 text-sm mb-3">Variações: RAG simples x agente que decide onde buscar e verifica a resposta</p>
+               
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+
+            <!-- Estado atual -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Estado atual</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Pipeline RAG de ponta a ponta</p>
+                            <p class="text-slate-400 text-sm">Coleta, indexação híbrida, recuperação e geração funcionando.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Datalake do campus Cajazeiras</p>
+                            <p class="text-slate-400 text-sm">Cobertura do núcleo de conteúdo para estudantes e padronização de metadados.</p>
+                        </div>
+                         <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-400 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Conjunto de avaliação</p>
+                            <p class="text-slate-400 text-sm">Perguntas com respostas de referência, montadas por categoria de documento.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-green-400 rounded">Concluído</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="loader" class="w-5 h-5 text-brand-accent shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Experimentos por bloco</p>
+                            <p class="text-slate-400 text-sm">Observações de como a pipeline performa ao ser avaliada sob diferentes implementações de cada bloco.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-brand-accent rounded">Em andamento</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Projeções -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Projeções</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="circle-dashed" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Camada agêntica</p>
+                            <p class="text-slate-400 text-sm">O assistente decide onde buscar e verifica a resposta antes de entregá-la.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded">Planejado</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="circle-dashed" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Atualização incremental</p>
+                            <p class="text-slate-400 text-sm">Baixar e indexar apenas o que mudou no site, mantendo a base sempre atual.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded">Planejado</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="circle-dashed" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Disponibilização aos estudantes</p>
+                            <p class="text-slate-400 text-sm">Piloto com um público reduzido, coleta de feedback.</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded">Planejado</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="circle-dashed" class="w-5 h-5 text-slate-500 shrink-0 mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-white font-semibold text-sm">Publicação dos resultados</p>
+                            <p class="text-slate-400 text-sm">Artigo, relatório final do PIBITI, expansão para outros campi</p>
+                        </div>
+                        <span class="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded">Planejado</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Desafios -->
+    <section class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-10">
+                <i data-lucide="mountain" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Desafios e aprendizados</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-effect p-6 rounded-xl">
+                    <h3 class="font-bold text-white mb-2">Documentos heterogêneos</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">PDFs, páginas e tabelas com estruturas diferentes exigiram um contrato enxuto de metadados e uma estratégia de chunking adaptada a cada cenário.</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl">
+                    <h3 class="font-bold text-white mb-2">Manter os dados atualizados</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Para manter o sistema sempre atualizado, desenvolvi uma pipeline que roda periodicamente, a fim buscar por novos conteúdos, processá-los e indexá-los.</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl">
+                    <h3 class="font-bold text-white mb-2">Responder só com o que está nos documentos</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Foram analisadas e postas em prática várias estratégias de prompt engineering para reduzir alucinações, assegurando que o modelo não invente informações.</p>
+                </div>
+                <div class="glass-effect p-6 rounded-xl">
+                    <h3 class="font-bold text-white mb-2">Fonte da resposta</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Em cada resposta há uma seção de fontes, para que o usuário possa acessar o(s) documento(s) original(is) utilizado(s) para gerar a resposta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capturas de tela (placeholders) -->
+    <section class="py-16 border-b border-slate-800 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-10">
+                <i data-lucide="image" class="text-brand-accent"></i>
+                <h2 class="text-2xl md:text-3xl font-bold">Capturas de tela</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+
+                <div class="h-55 rounded-xl flex flex-col items-center justify-center text-slate-500 ">
+                    <img class="h-full w-full rounded-xl"  src="images/assistente-home.png" class="text-sm"></img>
+                </div>
+
+                <div class="h-55 rounded-xl flex flex-col items-center justify-center text-slate-500 ">
+                    <img class="h-full w-full rounded-xl"  src="images/chat_example.jpeg" class="text-sm"></img>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stack e próximos passos -->
+    <section id="stack" class="py-16 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12">
+
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="layers" class="text-brand-accent"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold">Stack</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Python</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">FastAPI</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">AWS</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Terraform</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">LangChain</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">AWS Bedrock</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Qdrant</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">PostgreSQL</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">BM25</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">Docker</span>
+                    <span class="text-xs px-3 py-1.5 bg-slate-800 text-slate-300 rounded">RAGAS</span>
+                    
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <i data-lucide="route" class="text-brand-accent"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold">Próximos passos</h2>
+                </div>
+                <ul class="space-y-3 text-slate-400 text-sm">
+                    <li class="flex gap-3"><i data-lucide="circle-dashed" class="w-5 h-5 text-brand-accent shrink-0"></i> Camada agêntica sobre o RAG, para decidir como e onde buscar, além da  verificação a resposta.</li>
+                    <li class="flex gap-3"><i data-lucide="circle-dashed" class="w-5 h-5 text-brand-accent shrink-0"></i> Busca dinâmica na internet, para composição da resposta final.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="py-20 px-6 w-full max-w-6xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Uma perspectiva mais técnica e detalhada?</h2>
+        <p class="text-slate-400 max-w-xl mx-auto mb-8">
+            O projeto está aberto no GitHub. Lá é possível compreender de forma mais aprofundada a respeito da arquitetura, pipelines, estratégias e modelos utilizados.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://github.com/YuriKievBarreto/assistente-institucional" target="_blank" rel="noreferrer"
+               class="px-6 py-3 sm:py-2 bg-brand-accent text-brand-dark font-semibold rounded-full hover:bg-sky-300 transition shadow-[0_0_20px_rgba(56,189,248,0.3)] text-center">
+                Repositório no GitHub
+            </a>
+            <a href="index.html#contact" class="px-6 py-3 sm:py-2 border border-slate-600 rounded-full hover:bg-slate-800 transition text-center">
+                Entrar em contato
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800 text-center text-slate-500 text-sm bg-brand-dark">
+        <p>&copy; 2026 Yuri Kiev. Todos os direitos reservados.</p>
+        <p class="mt-2 text-xs text-slate-600">Desenvolvido com HTML, Tailwind e Paixão por IA</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
